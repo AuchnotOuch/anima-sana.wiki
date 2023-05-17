@@ -11,4 +11,4 @@ The design and structure of Anima Sana's database.
 The different features the app provides to users.
 ## [Wireframes](https://github.com/AuchnotOuch/anima-sana/wiki/Wireframes)
 
-Design layout of Tumblr features that will be used to design Blogsta features
+Design layout of Anima Sana's user interface.
