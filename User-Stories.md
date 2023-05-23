@@ -82,3 +82,17 @@
       * So I can have complete control over what I want to have in my journal 
 
 ## Spaces
+
+### Create Space
+
+* As a logged in user, I want to be able to create a space for other members to join:
+  * On the `/spaces/new` route:
+    * I can create a new space, including its visibility, and who/how a member can join
+      * So I can create customized safe spaces for members to commune with one another and support each other through their health journey
+
+### View Spaces
+
+* As a logged in user, I want to be able to view spaces I've created or joined:
+  * On the `/spaces` route:
+    * I can see all my current spaces and any updates in those spaces
+      * So I can easily navigate to any spaces and see updates from members with similar health journeys to mine
