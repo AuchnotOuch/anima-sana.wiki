@@ -51,6 +51,34 @@
     * I can easily edit a symptom for a condition.
       * So I can edit the severity or impact level of the symptom to maintain an accurate understanding of my condition
 
-## Logs
+## Journal Entries
+
+### Add entry
+
+* As a logged in user, I want to be able to add journal entries documenting my health journey:
+  * On the `/journal/entries/add` route:
+    * I can easily add a journal entry that is either public or private, connected/unconnected with any conditions
+      * So I can document my overall journey with my health and see how I have progressed
+
+### View entries
+
+* As a logged in user, I want to be able to view my journal entries or the journal entries of people I follow that have made entries public:
+  * On the `/journal/:journalId` route:
+    * I can view all of my journal entires or the journal entires of others that allow it
+      * So I can see my entire health journey documented to see my progress or to be inspired by other's health journeys
+
+### Edit entry
+
+* As a logged in user, I want to be able to edit any previous journal entries:
+  * On the `/entries/:entryId/edit` route:
+    * I can edit a previous journey entry at my discretion
+      * So I can add, remove, or update anything about an entry I'd like
+
+### Delete entry
+
+* As a logged in user, I want to be able to delete any previous journal entries:
+  * On the `/entries/:entryId/delete` route:
+    * I can simply remove an entry from my journal
+      * So I can have complete control over what I want to have in my journal 
 
 ## Spaces
