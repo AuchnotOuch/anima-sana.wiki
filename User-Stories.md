@@ -104,3 +104,11 @@
     * I can edit any information about a space I've created, like visibility, membership requirements/management, or passing ownership to another member
       * So I can easily manage a space that I have created
 
+## Posts
+
+## Comments
+
+### Add Comment
+
+ * As a logged in user, I want to be able to add a comment to 
+
