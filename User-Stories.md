@@ -96,3 +96,11 @@
   * On the `/spaces` route:
     * I can see all my current spaces and any updates in those spaces
       * So I can easily navigate to any spaces and see updates from members with similar health journeys to mine
+
+### Edit Space
+
+* As a logged in user, I want to be able to edit a space I've created:
+  * On the `/spaces/:spaceId/edit` route:
+    * I can edit any information about a space I've created, like visibility, membership requirements/management, or passing ownership to another member
+      * So I can easily manage a space that I have created
+
