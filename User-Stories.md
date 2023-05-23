@@ -27,18 +27,29 @@
 
 * As a logged in user, I want to be able to add any symptoms I'm currently experiencing for a condition:
   * On the `/conditions/:conditionId/symptoms` route:
-    * I can easily add symptoms for a condition to my profile, including severity, time of day, duration, and daily impact.
+    * I can easily add symptoms for a condition to my profile, including the latest instance, severity, and impact level.
       * So I can track the symptoms I'm experiencing to better manage my health
 
 ### View Symptoms
 
 * As a logged in user, I want to be able to view all current symptoms related to a condition:
+  * On the `/conditions/:conditionId/symptoms` route:
+    * I can view all current symptoms for a condition, including the severity and impact level.
+      * So I can see the extent of a condition's impact on my health.
 
 ### Remove Symptoms
 
-* As a logged in user, I want to be able to 
+* As a logged in user, I want to be able to remove a symptom related to a condition:
+  * On the `/symptoms/:symptomId/delete` route:
+    * I can easily remove a symptom from a condition.
+      * So I can remove a symptom that no longer presents itself for a condition I have
 
-### R
+### Edit Symptoms
+
+* As a logged in user, I want to be able to edit any symptoms related to a condition:
+  * On the `/symptoms/:symptomId/edit` route:
+    * I can easily edit a symptom for a condition.
+      * So I can edit the severity or impact level of the symptom to maintain an accurate understanding of my condition
 
 ## Logs
 
