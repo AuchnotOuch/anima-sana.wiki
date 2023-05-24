@@ -27,14 +27,14 @@
 
 * As a logged in user, I want to be able to add any symptoms I'm currently experiencing for a condition:
   * On the `/conditions/:conditionId/symptoms` route:
-    * I can easily add symptoms for a condition to my profile, including the latest instance, severity, and impact level.
+    * I can easily add symptoms for a condition to my profile, including the latest instance and severity.
       * So I can track the symptoms I'm experiencing to better manage my health
 
 ### View Symptoms
 
 * As a logged in user, I want to be able to view all current symptoms related to a condition:
   * On the `/conditions/:conditionId/symptoms` route:
-    * I can view all current symptoms for a condition, including the severity and impact level.
+    * I can view all current symptoms for a condition, including the severity and latest instance.
       * So I can see the extent of a condition's impact on my health.
 
 ### Remove Symptoms
