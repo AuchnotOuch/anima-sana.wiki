@@ -49,7 +49,7 @@
 * As a logged in user, I want to be able to edit any symptoms related to a condition:
   * On the `/symptoms/:symptomId/edit` route:
     * I can easily edit a symptom for a condition.
-      * So I can edit the severity or impact level of the symptom to maintain an accurate understanding of my condition
+      * So I can edit the severity of the symptom to maintain an accurate understanding of my condition
 
 ## Journal Entries
 
