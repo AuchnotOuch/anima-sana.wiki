@@ -26,7 +26,7 @@ allows other members to share the entry as well
 * Members of a space can add, edit, delete, and view posts in a space to promote communication and support with each other. 
 
 # Posts
-* A user that is a member of a space can create, edit, delete, and view posts for that space.
+* A user that is a member of a space can create, edit, delete, and view text posts for that space.
 
 # Comments
 * A user that is a member of a space can create, edit, delete, and view comments for a post in a space.
