@@ -108,9 +108,9 @@
 
 ### Add Post
 
-* As a logged in user, I want to be able to make a text or image post to any space I belong to:
+* As a logged in user, I want to be able to make a text post to any space I belong to:
   * On the `/spaces/:spaceId/posts/new` route:
-    * I can submit a new text or image post in an easy form
+    * I can submit a new text in an easy form
       * So I can share information and connect with other members of a space
 
 ### View Posts
