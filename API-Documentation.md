@@ -210,3 +210,37 @@ user's information.
       }
     }
     ```
+
+## CONDITIONS
+
+### Get All Conditions:
+
+Returns all current users conditions.
+
+* Require Authentication: true
+* Request:
+  * Method: GET
+  * URL: /api/conditions
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Conditions": [
+       {
+         "id": 1,
+         "name": "Major Depressive Disorder",
+         "description": "Major depressive disorder (MDD), also known as clinical depression, is a mental disorder characterized by at least two weeks of pervasive low mood, low self-esteem, and loss of interest or pleasure in normally enjoyable activities.",
+         "impact": "High",
+         "ownerId": 1,
+         "status": "active",
+         "createdAt": "2023-05-24 20:20:20" 
+        }
+      ]
+    }
+     ```
