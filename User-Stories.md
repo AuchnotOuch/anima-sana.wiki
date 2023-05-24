@@ -106,9 +106,61 @@
 
 ## Posts
 
+### Add Post
+
+* As a logged in user, I want to be able to make a text or image post to any space I belong to:
+  * On the `/spaces/:spaceId/posts/new` route:
+    * I can submit a new text or image post in an easy form
+      * So I can share information and connect with other members of a space
+
+### View Posts
+
+* As a logged in user and member of a space, I want to be able to see all posts for that space:
+ * On the `/spaces/:spaceId/posts` route:
+   * I can see all recent and past posts made to the space by all members
+    * So I can stay up to date on what the members are talking about in the space
+
+### Edit Post
+
+* As a logged in user, I want to be able to edit any post I've made in a space:
+  * On the `/posts/:postId/edit` route:
+    * I want to be able to easily edit a previous post I've made:
+      * So that I can make changes to my posts as I see fit, like spelling or grammar mistakes.
+
+### Delete Post
+
+* As a logged in user, I want to be able to delete any post I've made in any space:
+  * On the `/posts/:postId/delete` route:
+    * I want to be able to easily delete a previous post I've made:
+      * So that I can remove anything I've posted that I want to.
+
 ## Comments
 
 ### Add Comment
 
- * As a logged in user, I want to be able to add a comment to 
+ * As a logged in user, I want to be able to add a comment to any post in a space:
+  * On the `/posts/:postId/comments` route:
+    * I can easily submit a comment in a form.
+      * So I can provide input and join a conversation on a post another member has posted
+
+### View Comments
+
+* As a logged in user, I want to be able to view all comments for a post in a space:
+  * On the `/posts/:postId/comments` route:
+    * I can see all comments for a post.
+      * So I can see the activity and conversation happening for a particular post
+
+### Edit Comment
+
+* As a logged in user, I want to be able to edit any comment I've made on a post in a space:
+  * On the `/comments/:commentId/edit` route:
+    * I can easily edit a comment in a simple form
+      * So I can fix any errors or add more to a comment
+
+### Delete Comment
+
+* As a logged in user, I want to be able to delete any comment I've made on a post:
+  * On the `/comments/:commentId/delete` route:
+    * I can easily delete a comment I've made with a simple click
+      * So I have complete control over what I want to share with others via comments
 
