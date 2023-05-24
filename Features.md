@@ -9,4 +9,4 @@
 
 # Symptoms
 * A user can add any symptoms that they may be experiencing for any condition they are monitoring and tracking
-* 
+* A user can set the severity of their symptoms, the latest instance, 
