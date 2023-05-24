@@ -9,6 +9,6 @@ The design and structure of Anima Sana's database.
 ## [Feature List](https://github.com/AuchnotOuch/anima-sana/wiki/Features)
 
 The different features the app provides to users.
-## [Wireframes](https://github.com/AuchnotOuch/anima-sana/wiki/Wireframes)
+## [API Documentation](https://github.com/AuchnotOuch/anima-sana/wiki/API_Documentation)
 
 Design layout of Anima Sana's user interface.
