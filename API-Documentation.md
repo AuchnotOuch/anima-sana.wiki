@@ -376,3 +376,41 @@ Adds a condition and returns the new condition.
     }
     ```
 
+### Edit a Condition
+
+Updates and returns the updated condition.
+
+* Require Authentication: true
+* Require authorization: Condition must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/conditions/:conditionId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "impact": "none",
+      "status": "resolved"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 4,
+      "ownerId": 1,
+      "name": "Psoriasis",
+      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
+      "impact": "none",
+      "status": "resolved",
+      "createdAt": "2023-05-26 11:17:34",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
