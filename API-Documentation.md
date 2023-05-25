@@ -763,7 +763,7 @@ Deletes an existing symptom.
     }
     ```
 
-## Journal Entries
+## JOURNAL ENTRIES
 
 ### Get All Entries:
 
@@ -915,7 +915,7 @@ Updates and returns the updated entry.
     {
       "title": "Grocery Shopping Gone Wrong",
       "body": "Grocery shopping turned scary today. My PTSD kicked in and every man in the store became a potential threat. I was hyper-vigilant, on edge. I watched their every move, trying to predict any signs of danger. Were they looking at me? Were their intentions harmful? My heart pounded like a drum, a cold sweat ran down my back. Even picking out vegetables felt like a high-risk task. The simple act of being in public transformed into a battle of fear and paranoia. I just wanted to feel safe, but my mind wouldn't let me. The grocery store was a battlefield today.",
-      "visibility": "public",
+      "visibility": "hidden",
     }
     ```
 
@@ -1002,4 +1002,111 @@ Deletes an existing entry.
       "message": "Entry couldn't be found",
       "statusCode": 404
     }
+
     ```
+
+## SPACES
+
+### Get All Spaces for Current user
+
+Returns all the spaces the current user is a member of.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/spaces/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Spaces": [
+        {
+         "id": 1,
+         "name": "Alcoholics with PTSD Support Space",
+         "description": "A community for anyone struggling with alcoholism brought on by trauma",
+         "ownerId": 1,
+         "visibility": "hidden",
+         "createdAt": "2023-05-22 12:00:01"
+        },
+        {
+         "id": 2,
+         "name": "LGBTQ+ Trauma Survivors",
+         "description": "A space for LGBTQ+ individuals struggling with PTSD to come together and support one another",
+         "ownerId": 2,
+         "visibility": "public",
+         "createdAt": "2023-05-22 12:00:01"
+        }
+      ]
+    }
+    ```
+### Get all Spaces
+
+Returns all spaces
+
+* Requires Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/spaces
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+
+    ```json
+    {
+      "Spaces": [
+        {
+         "id": 1,
+         "name": "Living With Psoriasis",
+         "description": "A community for anyone struggling with the autoimmune disease Psoriasis to come together and support each other",
+         "ownerId": 2,
+         "visibility": "public",
+         "createdAt": "2023-05-22 12:00:01"
+        },
+        {
+         "id": 2,
+         "name": "LGBTQ+ Trauma Survivors",
+         "description": "A space for LGBTQ+ individuals struggling with PTSD to come together and support one another",
+         "ownerId": 2,
+         "visibility": "public",
+         "createdAt": "2023-05-22 12:00:01"
+        }
+      ]
+    }
+    ```
+
+### Get Space Information Based on a Space's id
+
+Returns the information about a Space specified by id
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/spaces/:spaceId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+      {
+         "id": 1,
+         "name": "Alcoholics with PTSD Support Space",
+         "description": "A community for anyone struggling with alcoholism brought on by trauma",
+         "ownerId": 1,
+         "visibility": "hidden",
+         "createdAt": "2023-05-22 12:00:01"
+        }
+
