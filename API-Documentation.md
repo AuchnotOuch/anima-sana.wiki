@@ -236,11 +236,23 @@ Returns all current users conditions.
          "id": 1,
          "name": "Major Depressive Disorder",
          "description": "Major depressive disorder (MDD), also known as clinical depression, is a mental disorder characterized by at least two weeks of pervasive low mood, low self-esteem, and loss of interest or pleasure in normally enjoyable activities.",
-         "impact": "High",
+         "impact": "Medium",
          "ownerId": 1,
          "status": "active",
          "createdAt": "2023-05-24 20:20:20" 
-        }
+        },
+       {
+         "id": 2,
+         "name": "Post Traumatic Stress Disorder",
+         "description": "Post-traumatic stress disorder (PTSD) is a mental and behavioral disorder that can develop because of exposure to a traumatic event, such as sexual assault, warfare, traffic collisions, child abuse, domestic violence, or other threats on a person's life. Symptoms may include disturbing thoughts, feelings, or dreams related to the events, mental or physical distress to trauma related cues, attempts to avoid trauma-related cues, alterations in the way a person thinks and feels, and an increase in the fight-or-flight response.",
+         "impact": "High",
+         "ownerId": 1,
+         "status": "active",
+         "createdAt": "2023-05-24 20:20:20"
+        },
+        "id": 3,
+        "name": "Generalized Anxiety Disorder",
+        "description": "Generalized anxiety disorder (GAD) is a mental and behavioral disorder, specifically an anxiety disorder characterized by excessive, uncontrollable and often irrational worry about events or activities. This worry often interferes with daily functioning, and individuals with GAD are often overly concerned about everyday matters such as health, finances, death, family, relationship concerns, or work difficulties. Symptoms may include excessive worry, restlessness, trouble sleeping, exhaustion, irritability, sweating, and trembling."
       ]
     }
      ```
