@@ -11,4 +11,4 @@ The design and structure of Anima Sana's database.
 The different features the app provides to users.
 ## [API Documentation](https://github.com/AuchnotOuch/anima-sana/wiki/API-Documentation)
 
-Design layout of Anima Sana's user interface.
+API Documentation for Anima Sana
