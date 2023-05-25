@@ -481,3 +481,261 @@ Deletes an existing condition.
       "statusCode": 404
     }
     ```
+
+## SYMPTOMS
+
+### Get All Symptoms:
+
+Returns all current users symptoms.
+
+* Require Authentication: true
+* Request:
+  * Method: GET
+  * URL: /api/symptoms
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Symptoms": [
+       {
+            "id": 1,
+            "name": "Flashback",
+            "description": "Today I had to interact with a man who looked exactly like my aggressor, and almost immediately I felt like I was back in the military experiencing my trauma over again. I felt paralyzed, like I couldn't control myself in the present.",
+            "severity": 9,
+            "conditionId": 2,
+            "dateTime": "2023-05-25 12:30:00",
+           },
+           {
+            "id": 2,
+            "name": "Horrible nightmare",
+            "description": "I woke up screaming in the middle of the night. All I remember is being chased by a group of men in uniform through a parking lot yelling slurs at me and that they were going to kill me",
+            "severity": 10,
+            "conditionId": 2,
+            "dateTime": "2023-05-26 02:35:00",
+           },
+           {
+            "id": 3,
+            "name": "Dissociation",
+            "description": "Today at work I felt like I was viewing everything happening around me outside my body. I felt zombie like and completely withdrawn from what was happening around me. I had some coworker have to snap me out of it. It probably looked like I was spacing out.",
+            "severity": 7,
+            "conditionId": 1,
+            "dateTime": "2023-05-23 13:45:00"
+           }
+      ]
+    }
+     ```
+### Get details of a symptom based on id
+
+Returns the details of a symptom based on its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/symptoms/:symptomId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+      {
+        "id": 1,
+        "name": "Flashback",
+        "description": "Today I had to interact with a man who looked exactly like my aggressor, and almost immediately I felt like I was back in the military experiencing my trauma over again. I felt paralyzed, like I couldn't control myself in the present.",
+        "severity": 9,
+        "conditionId": 2,
+        "dateTime": "2023-05-25 12:30:00",
+        "Condition": {
+                       "id": 2,
+                       "name": "Post Traumatic Stress Disorder",
+                       "description": "Post-traumatic stress disorder (PTSD) is a mental and behavioral disorder that can develop because of exposure to a traumatic event, such as sexual assault, warfare, traffic collisions, child abuse, domestic violence, or other threats on a person's life. Symptoms may include disturbing thoughts, feelings, or dreams related to the events, mental or physical distress to trauma related cues, attempts to avoid trauma-related cues, alterations in the way a person thinks and feels, and an increase in the fight-or-flight response.",
+                       "impact": "High",
+                       "ownerId": 1,
+                       "status": "active"
+        }
+      }
+    ```
+* Error response: Couldn't find a condition with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Condition couldn't be found",
+      "statusCode": 404
+    }
+    ```
+### Add a Condition
+
+Adds a condition and returns the new condition.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/conditions
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Psoriasis",
+      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
+      "impact": "Low",
+      "status": "Active"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 4,
+      "ownerId": 1,
+      "name": "Psoriasis",
+      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
+      "impact": "Low",
+      "status": "Active",
+      "createdAt": "2023-05-26 11:17:34",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required",
+        "impact": "Impact level is required",
+        "status": "Status of the condition is required"
+      }
+    }
+    ```
+
+### Edit a Condition
+
+Updates and returns the updated condition.
+
+* Require Authentication: true
+* Require authorization: Condition must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/conditions/:conditionId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "impact": "none",
+      "status": "resolved"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 4,
+      "ownerId": 1,
+      "name": "Psoriasis",
+      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
+      "impact": "none",
+      "status": "resolved",
+      "createdAt": "2023-05-26 11:17:34",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+         "impact": "Impact level is required",
+         "status": "Status of condition is required"
+      }
+    }
+    ```
+
+* Error response: Condition with specified id not found.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Condition couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Condition
+
+Deletes an existing condition.
+
+* Require Authentication: true
+* Require proper authorization: Condition must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/conditions/:conditionId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Condition with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Condition couldn't be found",
+      "statusCode": 404
+    }
+    ```
