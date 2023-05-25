@@ -306,3 +306,15 @@ Returns the details of a condition based on its id.
          ]
     },
     ```
+* Error response: Couldn't find a condition with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Condition couldn't be found",
+      "statusCode": 404
+    }
+    ```
