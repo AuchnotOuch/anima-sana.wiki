@@ -250,6 +250,7 @@ Returns all current users conditions.
          "status": "active",
          "createdAt": "2023-05-24 20:20:20"
         },
+       {
         "id": 3,
         "name": "Generalized Anxiety Disorder",
         "description": "Generalized anxiety disorder (GAD) is a mental and behavioral disorder, specifically an anxiety disorder characterized by excessive, uncontrollable and often irrational worry about events or activities. This worry often interferes with daily functioning, and individuals with GAD are often overly concerned about everyday matters such as health, finances, death, family, relationship concerns, or work difficulties. Symptoms may include excessive worry, restlessness, trouble sleeping, exhaustion, irritability, sweating, and trembling.",
@@ -257,6 +258,7 @@ Returns all current users conditions.
         "ownerId": 1,
         "status": "active",
         "createdAt": "2023-05-24 20:20:20"
+        }
       ]
     }
      ```
