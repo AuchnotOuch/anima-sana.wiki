@@ -637,29 +637,33 @@ Adds a symptom and returns the new symptom.
       "statusCode": 400,
       "errors": {
         "name": "Name is required",
-        "impact": "Impact level is required",
-        "status": "Status of the condition is required"
+        "severity": "Severity of the symptom is required",
+        "conditionId": "The condition this symptom is related to is required",
+        "dateTime": "The date and time the symptom started is required"
       }
     }
     ```
 
-### Edit a Condition
+### Edit a Symptom
 
-Updates and returns the updated condition.
+Updates and returns the updated symptom.
 
 * Require Authentication: true
-* Require authorization: Condition must belong to the current user
+* Require authorization: Symptom must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/conditions/:conditionId
+  * URL: /api/symptoms/:symptomId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "impact": "none",
-      "status": "resolved"
+      "name": "Suicidal thoughts",
+      "description": "I've been thinking a lot about killing myself. I have no plan or desire to kill myself, but I do think about how much better it would be if I just didn't exist.",
+      "severity": 10,
+      "dateTime": "2023-05-25 07:30:00",
+      "conditionId": 1
     }
     ```
 
@@ -671,14 +675,22 @@ Updates and returns the updated condition.
 
     ```json
     {
-      "id": 4,
-      "ownerId": 1,
-      "name": "Psoriasis",
-      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
-      "impact": "none",
-      "status": "resolved",
-      "createdAt": "2023-05-26 11:17:34",
-      "updatedAt": "2021-11-19 20:39:36"
+      "id": 4
+      "name": "Suicidal thoughts",
+      "description": "I've been thinking a lot about killing myself. I have no plan or desire to kill myself, but I do think about how much better it would be if I just didn't exist.",
+      "severity": "10",
+      "conditionId": "1",
+      "dateTime": "2023-05-25 07:30:00",
+      "Condition": {
+                     "id": 1,
+                     "name": "Major Depressive Disorder",
+                     "description": "Major depressive disorder (MDD), also known as clinical depression, is a mental disorder characterized by at least two weeks of pervasive low mood, low self-esteem, and loss of interest or pleasure in normally enjoyable activities.",
+                     "impact": "Medium",
+                     "ownerId": 1,
+                     "status": "active",
+                     "createdAt": "2023-05-24 20:20:20" 
+     }
+    
     }
     ```
 
@@ -693,13 +705,15 @@ Updates and returns the updated condition.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-         "impact": "Impact level is required",
-         "status": "Status of condition is required"
+        "name": "Name is required",
+        "severity": "Severity of the symptom is required",
+        "conditionId": "The condition this symptom is related to is required",
+        "dateTime": "The date and time the symptom started is required"
       }
     }
     ```
 
-* Error response: Condition with specified id not found.
+* Error response: Symptom with specified id not found.
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -707,20 +721,20 @@ Updates and returns the updated condition.
 
     ```json
     {
-      "message": "Condition couldn't be found",
+      "message": "Symptom couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Condition
+### Delete a Symptom
 
-Deletes an existing condition.
+Deletes an existing symptom.
 
 * Require Authentication: true
 * Require proper authorization: Condition must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/conditions/:conditionId
+  * URL: /api/symptoms/:symptomId
   * Body: none
 
 * Successful Response
@@ -736,7 +750,7 @@ Deletes an existing condition.
     }
     ```
 
-* Error response: Couldn't find a Condition with the specified id
+* Error response: Couldn't find a Symptom with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -744,7 +758,7 @@ Deletes an existing condition.
 
     ```json
     {
-      "message": "Condition couldn't be found",
+      "message": "Symptom couldn't be found",
       "statusCode": 404
     }
     ```
