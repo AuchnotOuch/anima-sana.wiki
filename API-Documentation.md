@@ -731,7 +731,7 @@ Updates and returns the updated symptom.
 Deletes an existing symptom.
 
 * Require Authentication: true
-* Require proper authorization: Condition must belong to the current user
+* Require proper authorization: Symptom must belong to the current user
 * Request
   * Method: DELETE
   * URL: /api/symptoms/:symptomId
