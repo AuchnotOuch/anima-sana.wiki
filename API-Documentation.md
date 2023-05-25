@@ -564,7 +564,7 @@ Returns the details of a symptom based on its id.
         }
       }
     ```
-* Error response: Couldn't find a condition with the specified id
+* Error response: Couldn't find a symptom with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -572,28 +572,38 @@ Returns the details of a symptom based on its id.
 
     ```json
     {
-      "message": "Condition couldn't be found",
+      "message": "Symptom couldn't be found",
       "statusCode": 404
     }
     ```
-### Add a Condition
+### Add a Symptom
 
-Adds a condition and returns the new condition.
+Adds a symptom and returns the new symptom.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/conditions
+  * URL: /api/symptoms
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "name": "Psoriasis",
-      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
-      "impact": "Low",
-      "status": "Active"
+      "name": "Suicidal thoughts",
+      "description": "I've been thinking a lot about killing myself. I have no plan or desire to kill myself, but I do think about how much better it would be if I just didn't exist, especially in a world that doesn't feel compatible with me.",
+      "severity": "8",
+      "conditionId": "1",
+      "dateTime": "2023-05-25 07:30:00",
+      "Condition": {
+                     "id": 1,
+                     "name": "Major Depressive Disorder",
+                     "description": "Major depressive disorder (MDD), also known as clinical depression, is a mental disorder characterized by at least two weeks of pervasive low mood, low self-esteem, and loss of interest or pleasure in normally enjoyable activities.",
+                     "impact": "Medium",
+                     "ownerId": 1,
+                     "status": "active",
+                     "createdAt": "2023-05-24 20:20:20" 
+     }
     }
     ```
 
@@ -605,14 +615,13 @@ Adds a condition and returns the new condition.
 
     ```json
     {
-      "id": 4,
-      "ownerId": 1,
-      "name": "Psoriasis",
-      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
-      "impact": "Low",
-      "status": "Active",
-      "createdAt": "2023-05-26 11:17:34",
-      "updatedAt": "2021-11-19 20:39:36"
+      "id": 4
+      "name": "Suicidal thoughts",
+      "description": "I've been thinking a lot about killing myself. I have no plan or desire to kill myself, but I do think about how much better it would be if I just didn't exist.",
+      "severity": "8",
+      "conditionId": "1",
+      "dateTime": "2023-05-25 07:30:00"
+    }
     }
     ```
 
