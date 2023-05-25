@@ -414,3 +414,70 @@ Updates and returns the updated condition.
       "updatedAt": "2021-11-19 20:39:36"
     }
     ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+         "impact": "Impact level is required",
+         "status": "Status of condition is required"
+      }
+    }
+    ```
+
+* Error response: Condition with specified id not found.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Condition couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Condition
+
+Deletes an existing condition.
+
+* Require Authentication: true
+* Require proper authorization: Condition must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/conditions/:conditionId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Condition with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Condition couldn't be found",
+      "statusCode": 404
+    }
+    ```
