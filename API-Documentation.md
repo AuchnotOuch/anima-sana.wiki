@@ -262,3 +262,39 @@ Returns all current users conditions.
       ]
     }
      ```
+### Get details of a condition based on id
+
+Returns the details of a condition based on its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/conditions/:conditionId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+         "id": 2,
+         "name": "Post Traumatic Stress Disorder",
+         "description": "Post-traumatic stress disorder (PTSD) is a mental and behavioral disorder that can develop because of exposure to a traumatic event, such as sexual assault, warfare, traffic collisions, child abuse, domestic violence, or other threats on a person's life. Symptoms may include disturbing thoughts, feelings, or dreams related to the events, mental or physical distress to trauma related cues, attempts to avoid trauma-related cues, alterations in the way a person thinks and feels, and an increase in the fight-or-flight response.",
+         "impact": "High",
+         "ownerId": 1,
+         "status": "active",
+         "Symptoms": [
+           {
+            "id": 1,
+            "name": "Flashback",
+            "description": "Today I had to interact with a man who looked exactly like my aggressor, and almost immediately I felt like I was back in the military experiencing my trauma over again. I felt paralyzed, like I couldn't control myself in the present.",
+            "severity": 10,
+            "conditionId": 2,
+            "dateTime": "2023-05-25 12:30:00",
+           }
+         ]
+        },
+    ```
