@@ -318,3 +318,61 @@ Returns the details of a condition based on its id.
       "statusCode": 404
     }
     ```
+### Add a Condition
+
+Adds a condition and returns the new condition.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/conditions
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "name": "Psoriasis",
+      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
+      "impact": "Low",
+      "status": "Active"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 4,
+      "ownerId": 1,
+      "name": "Psoriasis",
+      "description": "Psoriasis is a long-lasting, noncontagious autoimmune disease characterized by raised areas of abnormal skin. These areas are red, pink, or purple, dry, itchy, and scaly. Psoriasis varies in severity from small, localized patches to complete body coverage. Injury to the skin can trigger psoriatic skin changes at that spot, which is known as the Koebner phenomenon.",
+      "impact": "Low",
+      "status": "Active",
+      "createdAt": "2023-05-26 11:17:34",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required",
+        "impact": "Impact level is required",
+        "status": "Status of the condition is required"
+      }
+    }
+    ```
+
