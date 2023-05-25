@@ -762,3 +762,244 @@ Deletes an existing symptom.
       "statusCode": 404
     }
     ```
+
+## Journal Entries
+
+### Get All Entries:
+
+Returns all current users journal entries.
+
+* Require Authentication: true
+* Request:
+  * Method: GET
+  * URL: /api/entries
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Entries": [
+       {
+            "id": 1,
+            "title": "Tough Day",
+            "body": "Having major depressive disorder is like walking through life in a heavy fog, even on a day that should be clear. Today, it felt as if a leaden blanket had enveloped me, every movement a monumental effort. My energy was sapped, my motivation lost in a sea of desolation. Nothing seemed to hold any pleasure or meaning. The simplest tasks, like getting out of bed or preparing a meal, became Herculean challenges. The world outside seemed to spin at its usual pace, but I felt stuck, locked in my own gloomy world. Conversations felt like distant echoes, smiles from others looked more like strained grimaces. A feeling of pervasive sadness dominated every thought. I was not just in the grip of a bad mood; it was as if my capacity to experience joy had been amputated.",
+            "ownerId": 1,
+            "visibility": "hidden",
+            "createdAt": "2023-05-25 12:30:00",
+           },
+           {
+            "id": 2,
+            "title": "Skipping Leg Day Today",
+            "body": "A brutal flare-up of psoriasis ignited my legs today. Walking felt like stepping on shards of glass, every stride echoing with stinging discomfort. The patches were as crimson as embers, raw and itchy, the skin taut and crinkled like burnt parchment. Each bend of the knee was a grimace-inducing chore, the inflamed skin protesting loudly. Even the brush of fabric against the lesions was unbearable, like an unwelcome grating. I felt the aridness extend, the scales thickening, turning into silver plaques. The day was an uncomfortable dance between trying to move and yearning for respite, a painful battle against my own skin.",
+            "ownerId": 1,
+            "visibility": "public",
+            "createdAt": "2023-05-26 02:35:00",
+           }
+      ]
+    }
+     ```
+### Get details of an entry based on id
+
+Returns the details of an entry based on its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/entries/:entryId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+      
+        {
+            "id": 1,
+            "title": "Tough Day",
+            "body": "Having major depressive disorder is like walking through life in a heavy fog, even on a day that should be clear. Today, it felt as if a leaden blanket had enveloped me, every movement a monumental effort. My energy was sapped, my motivation lost in a sea of desolation. Nothing seemed to hold any pleasure or meaning. The simplest tasks, like getting out of bed or preparing a meal, became Herculean challenges. The world outside seemed to spin at its usual pace, but I felt stuck, locked in my own gloomy world. Conversations felt like distant echoes, smiles from others looked more like strained grimaces. A feeling of pervasive sadness dominated every thought. I was not just in the grip of a bad mood; it was as if my capacity to experience joy had been amputated.",
+            "ownerId": 1,
+            "visibility": "hidden",
+            "createdAt": "2023-05-25 12:30:00"
+        }
+    ```
+
+* Error response: Couldn't find an entry with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Entry couldn't be found",
+      "statusCode": 404
+    }
+    ```
+### Add a Symptom
+
+Adds an entry and returns the new entry.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/entries
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Grocery Shopping Gone Wrong",
+      "body": "Grocery shopping turned scary today. My PTSD kicked in and every man in the store became a potential threat. I was hyper-vigilant, on edge. I watched their every move, trying to predict any signs of danger. Were they looking at me? Were their intentions harmful? My heart pounded like a drum, a cold sweat ran down my back. Even picking out vegetables felt like a high-risk task. The simple act of being in public transformed into a battle of fear and paranoia. I just wanted to feel safe, but my mind wouldn't let me. The grocery store was a battlefield today.",
+      "visibility": "hidden"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3,
+      "title": "Grocery Shopping Gone Wrong",
+      "body": "Grocery shopping turned scary today. My PTSD kicked in and every man in the store became a potential threat. I was hyper-vigilant, on edge. I watched their every move, trying to predict any signs of danger. Were they looking at me? Were their intentions harmful? My heart pounded like a drum, a cold sweat ran down my back. Even picking out vegetables felt like a high-risk task. The simple act of being in public transformed into a battle of fear and paranoia. I just wanted to feel safe, but my mind wouldn't let me. The grocery store was a battlefield today.",
+      "visibility": "hidden",
+      "ownerId": 1,
+      "createdAt": "2023-05-24 20:22:53"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "A title must be provided",
+        "body": "A body must be provided",
+        "visibility": "Visibility must be set for entry"
+      }
+    }
+    ```
+
+### Edit an Entry
+
+Updates and returns the updated entry.
+
+* Require Authentication: true
+* Require authorization: Entry must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/entries/:entryId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Grocery Shopping Gone Wrong",
+      "body": "Grocery shopping turned scary today. My PTSD kicked in and every man in the store became a potential threat. I was hyper-vigilant, on edge. I watched their every move, trying to predict any signs of danger. Were they looking at me? Were their intentions harmful? My heart pounded like a drum, a cold sweat ran down my back. Even picking out vegetables felt like a high-risk task. The simple act of being in public transformed into a battle of fear and paranoia. I just wanted to feel safe, but my mind wouldn't let me. The grocery store was a battlefield today.",
+      "visibility": "public",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 3,
+      "title": "Grocery Shopping Gone Wrong",
+      "body": "Grocery shopping turned scary today. My PTSD kicked in and every man in the store became a potential threat. I was hyper-vigilant, on edge. I watched their every move, trying to predict any signs of danger. Were they looking at me? Were their intentions harmful? My heart pounded like a drum, a cold sweat ran down my back. Even picking out vegetables felt like a high-risk task. The simple act of being in public transformed into a battle of fear and paranoia. I just wanted to feel safe, but my mind wouldn't let me. The grocery store was a battlefield today.",
+      "visibility": "hidden",
+      "ownerId": 1,
+      "createdAt": "2023-05-24 20:22:53"
+      "updatedAt": "2023-05-25 20:22:53"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "title": "A title must be provided",
+        "body": "A body must be provided",
+        "visibility": "Visibility must be set for entry"
+    }
+    ```
+
+* Error response: Entry with specified id not found.
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Entry couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete an Entry
+
+Deletes an existing entry.
+
+* Require Authentication: true
+* Require proper authorization: Entry must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/entries/:entryId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find an Entry with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Entry couldn't be found",
+      "statusCode": 404
+    }
+    ```
