@@ -291,10 +291,18 @@ Returns the details of a condition based on its id.
             "id": 1,
             "name": "Flashback",
             "description": "Today I had to interact with a man who looked exactly like my aggressor, and almost immediately I felt like I was back in the military experiencing my trauma over again. I felt paralyzed, like I couldn't control myself in the present.",
-            "severity": 10,
+            "severity": 9,
             "conditionId": 2,
             "dateTime": "2023-05-25 12:30:00",
+           },
+           {
+            "id": 2,
+            "name": "Horrible nightmare",
+            "description": "I woke up screaming in the middle of the night. All I remember is being chased by a group of men in uniform through a parking lot yelling slurs at me and that they were going to kill me",
+            "severity": 10,
+            "conditionId": 2,
+            "dateTime": "2023-05-26 02:35:00",
            }
          ]
-        },
+    },
     ```
