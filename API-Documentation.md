@@ -1109,4 +1109,36 @@ Returns the information about a Space specified by id
          "visibility": "hidden",
          "createdAt": "2023-05-22 12:00:01"
         }
+    ```
+### Create a new space
+
+Creates a new space for other members to join
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/spaces
+  * Body:
+    ```json
+       {
+        "name": "Alcoholics with PTSD Support Space",
+        "description": "A community for anyone struggling with alcoholism brought on by trauma",
+        "visibility": "hidden",
+       }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+    ```json
+      {
+         "id": 1,
+         "name": "Alcoholics with PTSD Support Space",
+         "description": "A community for anyone struggling with alcoholism brought on by trauma",
+         "ownerId": 1,
+         "visibility": "hidden",
+         "createdAt": "2023-05-22 12:00:01"
+        }
+    ```
 
