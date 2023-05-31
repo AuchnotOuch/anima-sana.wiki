@@ -1116,7 +1116,7 @@ Creates a new space for other members to join
 
 * Require Authentication: true
 * Request
-  * Method: PUT
+  * Method: POST
   * URL: /api/spaces
   * Body:
     ```json
@@ -1141,4 +1141,72 @@ Creates a new space for other members to join
          "createdAt": "2023-05-22 12:00:01"
         }
     ```
+### Edit a space
 
+Edits a space's name, description, or visibility using the space id. 
+
+* Require Authentication: true
+* Require Authorization: true ( only owner of space can edit )
+* Request
+  * Method: PUT
+  * URL: /api/spaces/:spaceId
+  * Body:
+    ```json
+       {
+        "name": "Alcoholics with PTSD Support Space",
+        "description": "A community for anyone struggling with alcoholism brought on by trauma",
+        "visibility": "public",
+       }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+    ```json
+      {
+         "id": 1,
+         "name": "Alcoholics with PTSD Support Space",
+         "description": "A community for anyone struggling with alcoholism brought on by trauma",
+         "ownerId": 1,
+         "visibility": "public",
+         "createdAt": "2023-05-22 12:00:01"
+        }
+    ```
+
+### Delete a space
+
+Deletes a space based on the space id
+
+* Require Authentication: true
+* Require Authorization: true ( only owner of space can delete )
+* Request
+  * Method: DELETE
+  * URL: /api/spaces/:spaceId
+  * Body: none
+   
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+     ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a space with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Space couldn't be found",
+      "statusCode": 404
+    }
+
+    ```
